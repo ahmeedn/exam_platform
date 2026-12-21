@@ -67,7 +67,12 @@ export async function ensureCsrfToken(forceRefresh = false): Promise<string> {
   if (csrfTokenMemory && !forceRefresh) return csrfTokenMemory;
   const res = await fetch('/api/csrf', { method: 'GET' });
   if (!res.ok) throw new Error('تعذر تهيئة رمز الحماية.');
-  const data = (await res.json()) as { csrfToken: string };
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error('خادم الـ API غير متصل حاليًا.');
+  }
+  const data = (await res.json()) as { csrfToken?: string };
+  if (!data?.csrfToken) throw new Error('تعذر قراءة رمز الحماية من الخادم.');
   csrfTokenMemory = data.csrfToken;
   return csrfTokenMemory;
 }
@@ -120,9 +125,17 @@ export async function apiRequest<T>(
     }
   }
 
-  const payload = await res.json().catch(() => ({}));
+  const contentType = res.headers.get('content-type') || '';
+  const isJson = contentType.includes('application/json');
+  const payload = isJson ? await res.json().catch(() => null) : null;
   if (!res.ok) {
     throw new ApiError(payload?.error || 'حدث خطأ أثناء الاتصال بالخادم.', res.status);
+  }
+  if (!isJson || payload === null || typeof payload !== 'object') {
+    throw new ApiError(
+      'خادم البيانات (/api) غير متصل حاليًا. تأكد من تشغيل الخادم الخلفي أو ربط Worker بالمنصة.',
+      502
+    );
   }
   return payload as T;
 }

@@ -18,8 +18,8 @@ export function HomePage({
 }: {
   navigate: (path: string) => void;
 }) {
-const [settings, setSettings] = useState<Record<string, string>>({});
-const [exams, setExams] = useState<PublicExamCard[]>([]);
+  const [exams, setExams] = useState<PublicExamCard[]>([]);
+  const [settings, setSettings] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,8 +30,8 @@ const [exams, setExams] = useState<PublicExamCard[]>([]);
     )
       .then((data) => {
         if (!active) return;
-    setSettings(data.settings ?? {});
-setExams(data.exams ?? []);
+        setSettings(data?.settings && typeof data.settings === 'object' ? data.settings : {});
+        setExams(Array.isArray(data?.exams) ? data.exams : []);
         setLoading(false);
       })
       .catch((err) => {
@@ -44,7 +44,7 @@ setExams(data.exams ?? []);
     };
   }, []);
 
-  const brandName = settings.platform_name || 'منصة الامتحانات الذكية';
+  const brandName = settings?.platform_name || 'منصة الامتحانات الذكية';
 
   return (
     <div className="min-h-dvh flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 pb-safe-nav md:pb-0">
@@ -102,7 +102,7 @@ setExams(data.exams ?? []);
             امتحانات تفاعلية بتصحيح فوري ولوحة شرف واضحة
           </h1>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
-            {settings.platform_tagline ||
+            {settings?.platform_tagline ||
               'ادخل مباشرة باسمك الكامل دون الحاجة لتسجيل حساب، استعن بملف المراجعة PDF أثناء الحل، واحصل على نتيجتك وترتيبك فور التسليم.'}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">

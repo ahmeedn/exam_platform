@@ -309,7 +309,7 @@ export function AdminSettingsTab() {
 
   useEffect(() => {
     apiRequest<{ settings: Record<string, string> }>('/api/admin/settings', { admin: true })
-      .then((res) => setSettings(res.settings))
+      .then((res) => setSettings(res?.settings && typeof res.settings === 'object' ? res.settings : {}))
       .catch(() => {});
   }, []);
 

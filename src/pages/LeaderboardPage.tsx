@@ -47,12 +47,16 @@ export function LeaderboardPage({
   useEffect(() => {
     apiRequest<{ exams: PublicExamCard[] }>('/api/public/bootstrap')
       .then((res) => {
-        setExams(res.exams);
-        if (!selectedSlug && res.exams[0]) {
-          setSelectedSlug(res.exams[0].slug);
+        const list = Array.isArray(res?.exams) ? res.exams : [];
+        setExams(list);
+        if (!selectedSlug && list[0]) {
+          setSelectedSlug(list[0].slug);
         }
+        if (list.length === 0) setLoading(false);
       })
-      .catch(() => {});
+      .catch(() => {
+        setLoading(false);
+      });
   }, [selectedSlug]);
 
   useEffect(() => {
