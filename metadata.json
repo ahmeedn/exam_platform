@@ -1,0 +1,6 @@
+{
+  "name": "منصة الامتحانات الذكية",
+  "description": "منصة إلكترونية متكاملة لإنشاء الامتحانات ومشاركتها عبر رابط فريد، مع تصحيح فوري، وملف مراجعة PDF أثناء الحل، ولوحة شرف للترتيب، ولوحة تحكم شاملة للأدمن.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
