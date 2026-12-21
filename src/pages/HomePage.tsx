@@ -18,8 +18,8 @@ export function HomePage({
 }: {
   navigate: (path: string) => void;
 }) {
-  const [exams, setExams] = useState<PublicExamCard[]>([]);
-  const [settings, setSettings] = useState<Record<string, string>>({});
+const [settings, setSettings] = useState<Record<string, string>>({});
+const [exams, setExams] = useState<PublicExamCard[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -30,8 +30,8 @@ export function HomePage({
     )
       .then((data) => {
         if (!active) return;
-        setSettings(data.settings);
-        setExams(data.exams);
+    setSettings(data.settings ?? {});
+setExams(data.exams ?? []);
         setLoading(false);
       })
       .catch((err) => {
